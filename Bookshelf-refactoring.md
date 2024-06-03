@@ -20,9 +20,10 @@ The following bookshelf fixes and refactoring were implemented:
   - the card computed height now includes the bottom description if it has one.
 - The shelf height is now determined by the computed height of the cards inside it
   - In lazyBookshelf, where the height needs to be determined in advance, one dummy card of the right type is mounted in order to get its width and height.
-  - This makes shelf height calculation easier and less error-prone.
+  - This makes shelf height calculation straightforward and less error-prone.
 - All the itemSliders are now merged into a single component
   - The card component is dynamically determined by the shelf type.
+  - Also fixed some small edge case slider scrolling issue, and made it not dependent on the card width
 - sizeMultiplier and bookCoverAspect ratio are now obtained from the store
 - The scaling and font sizes is now made consistent by changing them to relative em units
   - This is mostly done transparently by changing the default tailwind definitions
@@ -32,6 +33,5 @@ The following bookshelf fixes and refactoring were implemented:
     - this also makes sizeMultiplier multiplication redundant in most places (by changing rem units to em), making the code less cluttered.
 - Fixed some buggy booksPerFetch behavior
   - When cover size is set to smallest, lazyBookshelf doesn't get enough books to fill the first page, so something like this appears: 
-<img width="1917" alt="Screenshot 2024-06-02 085102" src="https://github.com/mikiher/audiobookshelf/assets/22557398/54c238e5-b71d-49d0-9052-b4aaec6fee07">
-  - This was due to booksPerFetch having static values. It was fixed to have a value depending on the the number of books per shelf and the number of shelfs per page.
+<img width="1917" alt="Screenshot 2024-06-02 085102" src="https://github.com/mikiher/audiobookshelf/assets/22557398/54c238e5-b71d-49d0-9052-b4aaec6fee07"> This was due to booksPerFetch having static values. It was fixed to have a value depending on the the number of books per shelf and the number of shelfs per page.
 
